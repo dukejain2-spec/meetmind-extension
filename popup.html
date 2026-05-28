@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>MeetMind Settings</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 320px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: #f0ede8;
+    background-image:
+      linear-gradient(#ddd9d3 1px, transparent 1px),
+      linear-gradient(90deg, #ddd9d3 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: #1a1814;
+  }
+  .header {
+    background: #1a1814;
+    color: #f0ede8;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 1px;
+  }
+  .brand em { color: #c8372d; font-style: normal; }
+  .version {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: #6b6b8a;
+  }
+  .body { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+
+  .field label {
+    display: block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #6b6b8a;
+    margin-bottom: 6px;
+  }
+  .field input {
+    width: 100%;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    padding: 9px 12px;
+    border: 1.5px solid #1a1814;
+    border-radius: 4px;
+    background: #faf8f5;
+    color: #1a1814;
+    outline: none;
+    box-shadow: 2px 2px 0 #1a1814;
+  }
+  .field input:focus { border-color: #1e4fa3; box-shadow: 2px 2px 0 #1e4fa3; }
+  .field input::placeholder { color: #9a9590; }
+  .field select {
+    width: 100%;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    padding: 9px 12px;
+    border: 1.5px solid #1a1814;
+    border-radius: 4px;
+    background: #faf8f5;
+    color: #1a1814;
+    outline: none;
+    box-shadow: 2px 2px 0 #1a1814;
+    cursor: pointer;
+  }
+  .field select:focus { border-color: #1e4fa3; box-shadow: 2px 2px 0 #1e4fa3; }
+
+  .save-btn {
+    width: 100%;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 10px;
+    border: 1.5px solid #1a1814;
+    border-radius: 4px;
+    background: #1a1814;
+    color: #faf8f5;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 #6b6b8a;
+    transition: transform 0.1s, box-shadow 0.1s;
+  }
+  .save-btn:hover { transform: translate(-1px,-1px); box-shadow: 3px 3px 0 #1a1814; }
+  .save-btn:active { transform: translate(1px,1px); box-shadow: 1px 1px 0 #1a1814; }
+
+  .status {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    text-align: center;
+    color: #2d7a3a;
+    display: none;
+    padding: 6px;
+    background: #d4edda;
+    border-radius: 3px;
+    border: 1px solid #2d7a3a;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid #ddd9d3;
+  }
+
+  .info-block {
+    background: #faf8f5;
+    border: 1px solid #ddd9d3;
+    border-radius: 4px;
+    padding: 12px;
+  }
+  .info-block h3 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #c8372d;
+    margin-bottom: 8px;
+  }
+  .info-block p {
+    font-size: 11px;
+    line-height: 1.7;
+    color: #4a4640;
+  }
+  .platform-list {
+    display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px;
+  }
+  .platform-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    padding: 3px 8px;
+    background: #1a1814;
+    color: #f0ede8;
+    border-radius: 3px;
+  }
+
+  .cost-note {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: #9a9590;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <span class="brand">Meet<em>Mind</em></span>
+  <span class="version">v1.0.0</span>
+</div>
+
+<div class="body">
+
+  <div class="field">
+    <label>OpenAI API Key</label>
+    <input type="password" id="apiKey" placeholder="sk-..." />
+  </div>
+
+  <div class="field">
+    <label>Speaking language (speech-to-text)</label>
+    <select id="speechLanguage">
+      <option value="hi">Hindi</option>
+      <option value="en">English</option>
+      <option value="auto">Auto-detect</option>
+    </select>
+  </div>
+
+  <button class="save-btn" id="saveBtn">Save Settings</button>
+  <div class="status" id="status">✓ Key saved successfully</div>
+
+  <hr class="divider"/>
+
+  <div class="info-block">
+    <h3>How to Use</h3>
+    <p>A floating widget appears on every page. Click it to expand, choose your audio source, then hit Record. Set your speaking language above so Hindi (or English) is transcribed correctly. Notes are always generated in English.</p>
+  </div>
+
+  <div class="info-block">
+    <h3>Supported Platforms</h3>
+    <div class="platform-list">
+      <span class="platform-tag">Google Meet</span>
+      <span class="platform-tag">Zoom</span>
+      <span class="platform-tag">Teams</span>
+      <span class="platform-tag">Discord</span>
+      <span class="platform-tag">Whereby</span>
+      <span class="platform-tag">Any Website</span>
+    </div>
+  </div>
+
+  <p class="cost-note">Whisper: $0.006/min · GPT-4o: ~$0.01/session</p>
+
+</div>
+
+<script>
+  const keyInput = document.getElementById('apiKey');
+  const speechLang = document.getElementById('speechLanguage');
+  const saveBtn  = document.getElementById('saveBtn');
+  const status   = document.getElementById('status');
+
+  chrome.storage.sync.get(['openaiKey', 'speechLanguage'], (res) => {
+    if (res.openaiKey) keyInput.value = res.openaiKey;
+    if (res.speechLanguage) speechLang.value = res.speechLanguage;
+  });
+
+  saveBtn.addEventListener('click', () => {
+    const key = keyInput.value.trim();
+    const language = speechLang.value;
+    if (!key.startsWith('sk-') || key.length < 20) {
+      status.textContent = '⚠ Invalid key format';
+      status.style.background = '#fdf0ef';
+      status.style.color = '#c8372d';
+      status.style.borderColor = '#c8372d';
+      status.style.display = 'block';
+      setTimeout(() => status.style.display = 'none', 2500);
+      return;
+    }
+    chrome.storage.sync.set({ openaiKey: key, speechLanguage: language }, () => {
+      status.textContent = '✓ Settings saved successfully';
+      status.style.background = '#d4edda';
+      status.style.color = '#2d7a3a';
+      status.style.borderColor = '#2d7a3a';
+      status.style.display = 'block';
+      setTimeout(() => status.style.display = 'none', 2500);
+    });
+  });
+</script>
+</body>
+</html>
